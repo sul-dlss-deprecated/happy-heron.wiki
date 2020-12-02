@@ -16,8 +16,8 @@ druid = 'druid:bc123df4567'
 
 # This simulates what's done in the DepositStatusJob when we receive a response from sdr-api
 object = Work.find(id) # or Collection.find(id)
-object.update(druid: druid)
-object.add_purl_to_citation if object.respond_to?(:add_purl_to_citation)
+object.druid = druid
+object.add_purl_to_citation # if it's a Work
 object.deposit_complete!
 ```
 
