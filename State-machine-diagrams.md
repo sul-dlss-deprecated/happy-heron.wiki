@@ -4,7 +4,7 @@ State machine diagrams for collections and works live in the application reposit
 $ bin/rake state_machines:draw CLASS=Work,Collection FORMAT=svg
 ```
 
-Once your PR is merged, the following linked diagrams below should automatically update on the next page refresh.
+Once your PR is merged, the linked diagrams below should automatically update on the next page refresh.
 
 # Collections
 
