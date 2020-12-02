@@ -41,4 +41,11 @@ You may wish to check the latest definition of [`DepositStatusJob#complete_depos
 
 # Remote form validation (Stimulus, XHR, and server-based validations)
 
-...
+* Naming conventions (from snake_case Rails models to kebab-case in Stimulus-land), documenting that we take whatever Rails gives us, translate it to Stimulus
+* Where to declare validations in the app (forms, models, how to decide). Presence validation in the forms. Format validation in the models. Why? Allow drafts to be saved without required fields for deposit, but don't allow garbage values.
+* Stimulus 101 (controllers, targets, actions)
+* Remote forms 101 (submitting via XHR, + using stimulus hooks to retrieve and parse responses)
+* Example PRs:
+  * https://github.com/sul-dlss/happy-heron/pull/482
+  * https://github.com/sul-dlss/happy-heron/pull/488
+
