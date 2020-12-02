@@ -6,18 +6,18 @@ State machine diagrams for collections and works live in the application reposit
 
 ## Collections
 
-[[https://github.com/sul-dlss/happy-heron/blob/master/doc/state_machines/Collection_state.png|alt=Collections]]                          
+[[https://github.com/sul-dlss/happy-heron/blob/master/doc/state_machines/Collection_state.svg|alt=Collections]]                          
 
 ## Works
 
-[[https://github.com/sul-dlss/happy-heron/blob/master/doc/state_machines/Work_state.png|alt=Works]]
+[[https://github.com/sul-dlss/happy-heron/blob/master/doc/state_machines/Work_state.svg|alt=Works]]
 
 ## Updates
 
 To keep these up to date, run the following command and commit the resulting changes whenever the state machines change:
 
 ```shell
-$ bin/rake state_machines:draw CLASS=Work,Collection
+$ bin/rake state_machines:draw CLASS=Work,Collection FORMAT=svg
 ```
 
 # Complete deposits locally
