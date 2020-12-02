@@ -6,11 +6,11 @@ State machine diagrams for collections and works live in the application reposit
 
 ## Collections
 
-[[https://github.com/sul-dlss/happy-heron/blob/master/doc/state_machines/Collection_state.svg|alt=Collections]]                          
+[[https://raw.githubusercontent.com/sul-dlss/happy-heron/main/doc/state_machines/Collection_state.svg|alt=Collections]]                          
 
 ## Works
 
-[[https://github.com/sul-dlss/happy-heron/blob/master/doc/state_machines/Work_state.svg|alt=Works]]
+[[https://raw.githubusercontent.com/sul-dlss/happy-heron/main/doc/state_machines/Work_state.svg|alt=Works]]
 
 ## Updates
 
