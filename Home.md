@@ -2,7 +2,23 @@ Welcome to the happy-heron ("H2") wiki! This is where we put developer-focused d
 
 # State machine diagrams
 
-...
+State machine diagrams for collections and works live in the application repository:
+
+## Collections
+
+[[https://github.com/sul-dlss/happy-heron/blob/master/doc/state_machines/Collection_state.png|alt=Collections]]                          
+
+## Works
+
+[[https://github.com/sul-dlss/happy-heron/blob/master/doc/state_machines/Work_state.png|alt=Works]]
+
+## Updates
+
+To keep these up to date, run the following command and commit the resulting changes whenever the state machines change:
+
+```shell
+$ bin/rake state_machines:draw CLASS=Work,Collection
+```
 
 # Complete deposits locally
 
