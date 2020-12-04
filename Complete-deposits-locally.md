@@ -8,6 +8,6 @@ That's it! This will complete the deposit of every Work and Collection awaiting 
 
 ```shell
 $ bin/rake complete_deposits
-Deposited Collection id=2 with druid:xk479pg3436
-Deposited Work id=1 with druid:gq113dw8332
+Marked Collection id=2 as deposited with druid:xk479pg3436
+Marked Work id=1 as deposited with druid:gq113dw8332
 ```
