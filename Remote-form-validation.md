@@ -18,6 +18,12 @@ Let's dive in with an example.
 
 # Example: Embargo Date Validation
 
+Let's take it from the inside out.
+
+Components: form validation (server-side), binding stimulus (client side), error handling (client-side, two controllers), controller behavior (server-side) ... 
+
+
+
 
 * Naming conventions (from snake_case Rails models to kebab-case in Stimulus-land), documenting that we take whatever Rails gives us, translate it to Stimulus (also relates to controller naming)
   * For doing name translation, there is a helper method declared in the works controller called `normalize_key`, make sure your field is normalized here (you may only need to do this if the field on the Rails side contains an underscore)
@@ -33,7 +39,10 @@ Let's dive in with an example.
 * Stimulus
   * Adding the expected error hook to controllers to handle remote form validation
 
-* Example PRs:
-  * https://github.com/sul-dlss/happy-heron/pull/482
-  * https://github.com/sul-dlss/happy-heron/pull/488
+# Examples
+
+It may be useful to see multiple examples in the context of the pull requests where they originated:
+
+* https://github.com/sul-dlss/happy-heron/pull/482/files
+* https://github.com/sul-dlss/happy-heron/pull/488/files
 
