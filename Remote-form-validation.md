@@ -18,11 +18,24 @@ Let's dive in with an example.
 
 # Example: Embargo Date Validation
 
-Let's take it from the inside out.
+Let's take it from the inside (*i.e.*, the server) out (*i.e.*, to the client).
 
-Components: form validation (server-side), binding stimulus (client side), error handling (client-side, two controllers), controller behavior (server-side) ... 
+## Example: Form Validation (Server-side)
 
 
+
+## Example: Rails Controller (Server-side)
+
+
+
+## Example: Binding Stimulus within HTML (Served to Client)
+
+
+## Example: Stimulus Controllers (Client-side)
+
+Two controllers
+
+# TBD: raw notes follow
 
 
 * Naming conventions (from snake_case Rails models to kebab-case in Stimulus-land), documenting that we take whatever Rails gives us, translate it to Stimulus (also relates to controller naming)
