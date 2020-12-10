@@ -73,13 +73,14 @@ The `data-edit-deposit-target="embargo-dateField"` attribute is interesting in a
 
 The remaining changes in the view component add two targets for the `embargo-date` controller:
 
-* [`data-embargo-date-target="container"`](https://github.com/sul-dlss/happy-heron/blob/b934ec2fb1dfe0566e039ef47d9468181f65bccc/app/components/works/embargo_component.html.erb#L15)
-* [`data-embargo-date-target="error"`](https://github.com/sul-dlss/happy-heron/blob/b934ec2fb1dfe0566e039ef47d9468181f65bccc/app/components/works/embargo_component.html.erb#L36) also mention invalid-feedback class here
+* [`data-embargo-date-target="container"`](https://github.com/sul-dlss/happy-heron/blob/b934ec2fb1dfe0566e039ef47d9468181f65bccc/app/components/works/embargo_component.html.erb#L15): the `container` target is conventionally used in H2 for the `<div>` that will be marked as invalid via the `is-invalid` CSS class.
+* [`data-embargo-date-target="error"`](https://github.com/sul-dlss/happy-heron/blob/b934ec2fb1dfe0566e039ef47d9468181f65bccc/app/components/works/embargo_component.html.erb#L36): the `error` target is conventionally used in H2 for the `<div>` that will display the field-specific error message using the `invalid-feedback` CSS class.
 
+When this HTML is served up to the client, Stimulus parses the various `data-` tags and attaches behaviors to those locations.
 
 ## Stimulus Controllers (Client-side)
 
-Two controllers
+As mentioned above, two Stimulus controllers work in concert to handle form validation on the client side.
 
 # TBD: raw notes follow
 
