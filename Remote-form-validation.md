@@ -1,3 +1,16 @@
+Table of Contents
+=================
+
+   * [Remote Forms 101](#remote-forms-101)
+   * [Stimulus 101](#stimulus-101)
+   * [Example: Embargo Date Validation](#example-embargo-date-validation)
+      * [Form Validation (Server-side)](#form-validation-server-side)
+      * [Rails Controller (Server-side)](#rails-controller-server-side)
+         * [Naming conventions](#naming-conventions)
+      * [Binding Stimulus within HTML (Served to Client)](#binding-stimulus-within-html-served-to-client)
+      * [Stimulus Controllers (Client-side)](#stimulus-controllers-client-side)
+   * [Examples](#examples)
+
 # Remote Forms 101
 
 When Rails 5.2 came out, one of the new features was "remote forms." These aren't forms that are emotionally aloof nor have they relocated to some far-off zip code. Before pinning down what remote forms are, let's make clear what "local" forms are.
