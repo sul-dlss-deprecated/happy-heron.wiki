@@ -26,10 +26,23 @@ In order to validate embargo dates, we need some logic that handles the validati
 
 The validator itself isn't very useful, though, since it hasn't been hooked into any forms.
 
+For works, the H2 app has two forms: a form for draft works and a form for works that have been deposited. We want H2 users to be able to save drafts of works early and often without having to get everything in the form right, such as required fields. But we also don't want users to put in values that later show as invalid, so the general guideline the H2 app follows is for the draft work form to validate the format of values (such as dates and e-mail addresses) and for the deposited work form to validate the presence of values (required vs. not).
 
+We can wire our embargo date validator to the draft work with a [single line of code](https://github.com/sul-dlss/happy-heron/blob/8dfc8df7405a2529d4de9e1e650b565582c00a5e/app/forms/draft_work_form.rb#L31):
+
+```ruby
+  validates :embargo_date, embargo_date: true
+```
+
+This tells the form to validate the value in the `embargo_date` field using the `embargo_date` validator, which Rails finds automagically thanks to a naming convention: `embargo_date: true` instructs Rails to look for a class called `EmbargoDateValidator`, which H2 stores in `app/validators/` (**NOTE**: this isn't a special directory; everything under `app/` is auto-loaded, so it could have just as easily lived in `app/services/`).
+
+With this code in place, whenever any draft work form is validated, embargo date validation is included.
 
 ## Rails Controller (Server-side)
 
+Next, we need to use the draft work form in the controller action(s) that will be receiving form values needing validation. There are two such actions here: [`WorksController#create`](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L22-L34) and [`WorksController#update`](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L44-L58). The distinction between these two actions with regard to validation is not meaningful, so let's use the `create` action for our example. 
+
+The controller needs to know whether the user submitted the form using the `Save draft` button or the `Deposit` button, since the validation behavior for these two cases is different. That is done here: https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L26 The small `work_form` method sniffs the params submitted by the client to [determine which button was pushed](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L92-L96), and if it wasn't the deposit button, the draft work form is used to validate form values. If the [form validates and saves successfully](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L27), the user is [taken to the work show page](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L107). If there are errors, though, the controller [renders the errors](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L31-L32).
 
 
 ## Binding Stimulus within HTML (Served to Client)
