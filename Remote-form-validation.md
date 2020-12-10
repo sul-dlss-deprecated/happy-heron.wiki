@@ -80,24 +80,23 @@ When this HTML is served up to the client, Stimulus parses the various `data-` t
 
 ## Stimulus Controllers (Client-side)
 
-As mentioned above, two Stimulus controllers work in concert to handle form validation on the client side.
+As mentioned above, two Stimulus controllers work in concert to handle form validation on the client side, with the [`edit-deposit` controller](https://github.com/sul-dlss/happy-heron/blob/main/app/javascript/controllers/edit_deposit_controller.js) doing the heavy lifting.
 
-# TBD: raw notes follow
+First, [a target is added](https://github.com/sul-dlss/happy-heron/blob/main/app/javascript/controllers/edit_deposit_controller.js#L4-L7) to the `edit-deposit` controller's list of static targets, and it is named `embargo-dateField`.
 
+Let's build on our example and say we have a user who fills out an invalid embargo date and clicks one of the two submit buttons. Turbolinks submits the form seamless to the server; the server validates the form and finds an error in the `embargo_date` field; errors JSON is returned to the client with an HTTP 400 which triggers an `ajax:error` event. The `edit-deposit` controller has an action bound to this event in the [work form component](https://github.com/sul-dlss/happy-heron/blob/be68ba3b8db8f209de22a5b8fc0e62534677e0e8/app/components/works/form_component.html.erb#L6), and that action invokes the `displayErrors()` function in the `edit-deposit` controller. This function passes the errors JSON object to the `edit-deposit` [`parseErrors()`](https://github.com/sul-dlss/happy-heron/blob/78248e467bc4dd07c599c40bb8c628e0721ce630/app/javascript/controllers/edit_deposit_controller.js#L35) function and does [the following](https://github.com/sul-dlss/happy-heron/blob/78248e467bc4dd07c599c40bb8c628e0721ce630/app/javascript/controllers/edit_deposit_controller.js#L44-L48):
 
-* Naming conventions (from snake_case Rails models to kebab-case in Stimulus-land), documenting that we take whatever Rails gives us, translate it to Stimulus (also relates to controller naming)
-  * For doing name translation, there is a helper method declared in the works controller called `normalize_key`, make sure your field is normalized here (you may only need to do this if the field on the Rails side contains an underscore)
+```javascript
+    for (const [fieldName, errorList] of Object.entries(data)) {
+      const key = `${fieldName}Field`
+      this.dispatchError(key, errorList)
+    }
+    window.scrollTo(0, 80)
+```
 
-* Where to declare validations in the app (forms, models, how to decide). Presence validation in the forms. Format validation in the models. Why? Allow drafts to be saved without required fields for deposit, but don't allow garbage values.
-  * Validations are run on the server side and if not valid, errors are returned to the client in JSON form, which is built here: https://github.com/sul-dlss/happy-heron/pull/488/files#diff-942a894d5927e2ff25efe573323ff07a2a8a556c989b9fbd188a1f5b73cebf15R3-R6
+`data` is the errors JSON object, and per above contains key/value pairs. So for the embargo date portion of what is returned, the `fieldName` is set to `embargo-date` since we normalized that key from Rails-y-looking to JavaScript-y-looking on the way out from the server, and the `errorList` is an array of error strings. This information is passed on to the [`dispatchError()` function](https://github.com/sul-dlss/happy-heron/blob/78248e467bc4dd07c599c40bb8c628e0721ce630/app/javascript/controllers/edit_deposit_controller.js#L62-L64), which takes the field name of `embargo-dateField` and looks for a target of that name to which the error list is dispatched.
 
-* Remote forms 101 (submitting via XHR, + using stimulus hooks to retrieve and parse responses)
-  * Add field target corresponding to controller to allow dispatching of errors
-  * In your field controller (which is nested in the edit-deposit controller), make sure to add a data-action that handles the error event and runs your field controller's `error()` function
-  * ... and a data-target for your field within the edit-deposit controller (e.g., `edit-deposit.embargo-dateField` for embargo date work, making sure to use Stimulus/JavaScript naming conventions, see above)
-
-* Stimulus
-  * Adding the expected error hook to controllers to handle remote form validation
+This is where the name `embargo-date` name is significant, as it corresponds to a Stimulus controller named `embargo_date_controller.js` whose sole responsibility is to [handle the dispatched error event](https://github.com/sul-dlss/happy-heron/blob/a52e8553841e71c6f8c1aa770f7f41775f6bdb4e/app/javascript/controllers/embargo_date_controller.js#L7-L10), which it does by adding the `is-invalid` CSS class to the embargo date container target and adding the error message strings to the embargo date error target, the result of which is an obvious indication to the end-user that their form values are problematic, and how/why they are problematic.
 
 # Examples
 
