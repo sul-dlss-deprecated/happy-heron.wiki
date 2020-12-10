@@ -56,6 +56,26 @@ For embargo dates, Rails uses snake_case (`embargo_date`) and JavaScript uses ke
 
 ## Binding Stimulus within HTML (Served to Client)
 
+With all the code in place for server-side form validation, we need to make sure the HTML mark-up served to the user has been wired up with client-side behaviors in the right spot. In this case, that means we want embargo date validation to happen proximal to the point in the form where the user will enter an embargo date. In H2, we're using view components to structure our views and make them more modular and testable, and we happen to have a [component dedicated to handling embargo-related information in the work form](https://github.com/sul-dlss/happy-heron/blob/b934ec2fb1dfe0566e039ef47d9468181f65bccc/app/components/works/embargo_component.html.erb).
+
+Recalling the [earlier Stimulus 101 section](#stimulus-101) section, we will need a Stimulus controller dedicated to embargo dates, one or more targets, and one or more actions.
+
+First, we [add the `data-controller="embargo-date"` attribute to the main embargo-related `<div>`](https://github.com/sul-dlss/happy-heron/blob/b934ec2fb1dfe0566e039ef47d9468181f65bccc/app/components/works/embargo_component.html.erb#L14) in our embargo view component template. Where you add this attribute is significant: a Stimulus controller is scoped to the HTML element it's attached to and has access to all child elements. We tend to use a `<div>` nearby where we'll be attaching actions and needing targets to help other developers reason about the code. What the `data-controller` attribute does is it maps to `app/javascript/controllers/embargo_date_controller.js`, with Stimulus smartly translating the JavaScript-y `embargo-date` value to the Rails-y `embargo_date_controller` so that each domain can be internally consistent with regard to naming conventions).
+
+On this [same line of code](https://github.com/sul-dlss/happy-heron/blob/b934ec2fb1dfe0566e039ef47d9468181f65bccc/app/components/works/embargo_component.html.erb#L14), you will see two other data tags related to Stimulus:
+
+* `data-action="error->embargo-date#error"`
+* `data-edit-deposit-target="embargo-dateField"`
+
+The `data-action` attribute sets up an event handler that listens for the `error` event, and sends every such event to the `embargo-date` controller's `error()` function. More on what that does in the following section. But note that this action would not do anything without the `data-controller="embargo-date"` attribute having been defined on the same element or a parent element. With these two small changes, we have attached new client-side behavior. On its own, it doesn't get us the validation we need---it merely adds error handling, which H2 does in the field-specific Stimulus controllers (*e.g.*, embargo date, contributors, keywords), since different fields might respond to errors in different ways.
+
+The `data-edit-deposit-target="embargo-dateField"` attribute is interesting in a couple of ways. First, it shows that Stimulus controller scopes may be nested, and we use nested controller scopes to have an outer scope that handles validation of the form (the `edit-deposit` controller) and inner scopes (such as the `embargo-date` controller) to handle field-specific behavior. What this line does: it adds a [Stimulus target](https://stimulusjs.org/reference/targets) to the `edit-deposit` controller named `embargo-dateField`. How does Stimulus know this target is intended for the `edit-deposit` controller? It figures that out by inspecting what's between `data-` and `-target` in the name of the attribute. Naming conventions are very important here. Related to that, the other important bit to notice is the name of the value: `embargo-dateField`. This is a naming convention H2 uses in the `edit-deposit` controller, which we will soon see in action (in the following section).
+
+The remaining changes in the view component add two targets for the `embargo-date` controller:
+
+* [`data-embargo-date-target="container"`](https://github.com/sul-dlss/happy-heron/blob/b934ec2fb1dfe0566e039ef47d9468181f65bccc/app/components/works/embargo_component.html.erb#L15)
+* [`data-embargo-date-target="error"`](https://github.com/sul-dlss/happy-heron/blob/b934ec2fb1dfe0566e039ef47d9468181f65bccc/app/components/works/embargo_component.html.erb#L36) also mention invalid-feedback class here
+
 
 ## Stimulus Controllers (Client-side)
 
