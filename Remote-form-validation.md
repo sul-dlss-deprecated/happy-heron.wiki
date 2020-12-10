@@ -14,24 +14,28 @@ Since we are using [Stimulus](https://stimulusjs.org/handbook/introduction) for 
 * [Target](https://stimulusjs.org/reference/targets): A Stimulus target is a reference to an HTML element, allowing a controller to read values from and write values to the HTML that is in the scope of the controller (more on scope later).
 * [Action](https://stimulusjs.org/reference/actions): A Stimulus action is a binding between an event (click, select, submit) and a behavioral response that is invoked on the controller. A controller may define one or more actions.
 
-Let's dive in with an example.
+An example would be helpful in showing how all the pieces of remote forms (including Stimulus and other Rails classes) interact.
 
 # Example: Embargo Date Validation
 
-Let's take it from the inside (*i.e.*, the server) out (*i.e.*, to the client).
+A good example for learning how remote forms work and all the pieces fit together is validating a work's embargo date. Let's take it from the inside (*i.e.*, the server) out (*i.e.*, to the client).
 
-## Example: Form Validation (Server-side)
+## Form Validation (Server-side)
 
+In order to validate embargo dates, we need some logic that handles the validation by examining values sent by a user in a form and determining whether they are valid or not. The H2 app's validators tend to be small classes inhering from `ActiveModel::EachValidator`, such as [`EmbargoDateValidator`](https://github.com/sul-dlss/happy-heron/blob/main/app/validators/embargo_date_validator.rb). This is a relatively simple validation: the value is only invalid if it is non-`nil` and more than three years in the future. Note that the string that is added as an error to the record is shown to end-users, so it should be intelligible to end-users.
 
-
-## Example: Rails Controller (Server-side)
-
-
-
-## Example: Binding Stimulus within HTML (Served to Client)
+The validator itself isn't very useful, though, since it hasn't been hooked into any forms.
 
 
-## Example: Stimulus Controllers (Client-side)
+
+## Rails Controller (Server-side)
+
+
+
+## Binding Stimulus within HTML (Served to Client)
+
+
+## Stimulus Controllers (Client-side)
 
 Two controllers
 
