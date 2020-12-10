@@ -44,6 +44,15 @@ Next, we need to use the draft work form in the controller action(s) that will b
 
 The controller needs to know whether the user submitted the form using the `Save draft` button or the `Deposit` button, since the validation behavior for these two cases is different. That is done here: https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L26 The small `work_form` method sniffs the params submitted by the client to [determine which button was pushed](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L92-L96), and if it wasn't the deposit button, the draft work form is used to validate form values. If the [form validates and saves successfully](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L27), the user is [taken to the work show page](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L107). If there are errors, though, the controller [renders the errors](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L31-L32).
 
+The `'errors'` here refers to a [JBuilder-rendered JSON template](https://github.com/sul-dlss/happy-heron/blob/0329ccf1e6a7ac0c33068b041a69d8d6f0a967e8/app/views/works/errors.json.jbuilder) that loops over all errors in the form, returning a list of key-value pairs where the keys correspond to form fields with invalid user-supplied values and the values are themselves arrays of error strings (as set in the validator class above).
+
+This is where we start to consider client-side issues, when rendering server-side errors that are parsed by client-side code.
+
+### Naming conventions
+
+Note that all of our code to this point has followed Ruby and Rails syntax and naming conventions. The key-value error pairs covered in the prior section come straight from Rails, so they took follow Ruby/Rails naming conventions. But we know the errors JSON will be acted upon by client-side JavaScript, so it is at this point of rendering the errors that we translate keys from Rubyish conventions to JavaScriptish conventions. This is handled by the [`normalize_key` method defined as a helper method in the `WorksController`](https://github.com/sul-dlss/happy-heron/blob/494ab6d13ef83457bbe40aaff2643cf7eb820676/app/controllers/works_controller.rb#L81-L87). (The `helper_method` macro is what exposes this method from the controller to works-related views, such as `app/views/works/errors.json.jbuilder`, which is response for rendering the errors in JSON.)
+
+For embargo dates, Rails uses snake_case (`embargo_date`) and JavaScript uses kebab-case (`embargo-date`), so the `normalize_key` method uses a look-up table to handle normalization. More on this in the client-side sections below.
 
 ## Binding Stimulus within HTML (Served to Client)
 
