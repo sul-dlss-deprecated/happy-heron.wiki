@@ -21,7 +21,7 @@ How are remote forms different? When the user submits the form, Rails uses the T
 
 # Stimulus 101
 
-Since we are using [Stimulus](https://stimulusjs.org/handbook/introduction) for as our primary JavaScript library for attaching custom client-side behavior in H2, including handling remote forms, let's make a brief foray into Stimulus basics. The three Stimulus entities you'll need to know about are controllers, targets, and actions:
+Since we are using [Stimulus](https://stimulusjs.org/handbook/introduction) as our primary JavaScript library for attaching custom client-side behavior in H2, including handling remote forms, let's make a brief foray into Stimulus basics. The three Stimulus entities you'll need to know about are controllers, targets, and actions:
 
 * [Controller](https://stimulusjs.org/reference/controllers): A Stimulus controller is a file in `app/javascript/controllers/` that provides client-side behavior around a particular domain, such as attached files, contributors, or a contact form.
 * [Target](https://stimulusjs.org/reference/targets): A Stimulus target is a reference to an HTML element, allowing a controller to read values from and write values to the HTML that is in the scope of the controller (more on scope later).
