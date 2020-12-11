@@ -39,7 +39,7 @@ In order to validate embargo dates, we need some logic that handles the validati
 
 The validator itself isn't very useful, though, since it hasn't been hooked into any forms.
 
-For works, the H2 app has two forms: a form for draft works and a form for works that have been deposited. We want H2 users to be able to save drafts of works early and often without having to get everything in the form right, such as required fields. But we also don't want users to put in values that later show as invalid, so the general guideline the H2 app follows is for the draft work form to validate the format of values (such as dates and e-mail addresses) and for the deposited work form to validate the presence of values (required vs. not).
+For works, the H2 app has two ([Reform](https://github.com/trailblazer/reform)-based) forms: a form for draft works and a form for works that have been deposited. We want H2 users to be able to save drafts of works early and often without having to get everything in the form right, such as required fields. But we also don't want users to put in values that later show as invalid, so the general guideline the H2 app follows is for the draft work form to validate the format of values (such as dates and e-mail addresses) and for the deposited work form to validate the presence of values (required vs. not).
 
 We can wire our embargo date validator to the draft work with a [single line of code](https://github.com/sul-dlss/happy-heron/blob/8dfc8df7405a2529d4de9e1e650b565582c00a5e/app/forms/draft_work_form.rb#L31):
 
