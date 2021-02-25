@@ -8,7 +8,7 @@ Once your PR is merged, the linked diagrams below should automatically update on
 
 # Collections
 
-[[https://raw.githubusercontent.com/sul-dlss/happy-heron/main/doc/state_machines/Collection_state.svg|alt=Collections]]                          
+[[https://raw.githubusercontent.com/sul-dlss/happy-heron/main/doc/state_machines/CollectionVersion_state.svg|alt=CollectionVersions]]                          
 
 # Works (WorkVersions)
 
