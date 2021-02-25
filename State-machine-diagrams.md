@@ -6,11 +6,11 @@ $ bin/rake state_machines:draw CLASS=WorkVersion,CollectionVersion FORMAT=svg
 
 Once your PR is merged, the linked diagrams below should automatically update on the next page refresh.
 
-# Collections
+# Collection Versions
 
 [[https://raw.githubusercontent.com/sul-dlss/happy-heron/main/doc/state_machines/CollectionVersion_state.svg|alt=CollectionVersions]]                          
 
-# Works (WorkVersions)
+# Work Versions
 
 [[https://raw.githubusercontent.com/sul-dlss/happy-heron/main/doc/state_machines/WorkVersion_state.svg|alt=WorkVersions]]
 
