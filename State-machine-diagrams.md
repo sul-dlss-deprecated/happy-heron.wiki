@@ -1,7 +1,7 @@
 State machine diagrams for collections and works live in the application repository. **NOTE**: To keep these up to date, run the following command and commit the resulting changes whenever the state machines change:
 
 ```shell
-$ bin/rake state_machines:draw CLASS=WorkVersion,Collection FORMAT=svg
+$ bin/rake state_machines:draw CLASS=WorkVersion,CollectionVersion FORMAT=svg
 ```
 
 Once your PR is merged, the linked diagrams below should automatically update on the next page refresh.
