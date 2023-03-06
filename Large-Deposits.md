@@ -13,4 +13,10 @@ Despite the ability to create deposits with Globus there are (currently) practic
 - The sdr-client encounters a timeout when retrieving metadata for this large object when accessing from outside the VPN (which some users of SDR-API might be doing?) It appears to get cut off after two minutes. For example: `sdr get druid:hj302gv2126`
 - The `reset-workspace` in the Accession Workflow encounters a network timeout. https://github.com/sul-dlss/common-accessioning/issues/1039
 
+Generally speaking since network timeouts (HTTP API calls and Database connections) seemed to be a common theme in these difficulties we can expect to remediate these problems by a combination of:
+
+1. Moving expensive work into background jobs (e.g. Sidekiq) which then issue a callback of some kind to indicate completion.
+2. Replacing HTTP API calls with RabbitMQ messages which can be picked up and responded to asynchronously.
+3. Partitioning Cocina responses into multiple HTTP resources using [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS) and paging of resources. So instead of getting all the metadata and files for an object as part of a single request it should be possible for the API and the client to allow paging of resources.
+
 [Globus]: https://docs.globus.org/
