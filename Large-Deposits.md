@@ -1,5 +1,3 @@
-# Large Deposits
-
 In 2023 H2 added [Globus] integration that allows users to deposit large amounts of data, both in terms of number of files and their sizes. For instructions on how this is done please see [this demo video](https://www.youtube.com/watch?v=Kh8jUp1cuGE).
 
 ## Constraints
