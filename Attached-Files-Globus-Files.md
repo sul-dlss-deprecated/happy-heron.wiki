@@ -35,3 +35,16 @@ w=Work.find(6598)
 wv=w.head
 wv.attached_files.destroy_all
 ```
+
+## Kicking off a fetch globus job again
+
+If for some reason you want to rerun the `FetchGlobusJob` again, and the work_version is in the `first_draft` or `version_draft` state, you can just send initiate this event:
+
+
+```
+w=Work.find(6598)
+wv=w.head
+wv.fetch_globus!
+```
+
+This will put the work_version into the `fetch_globus_first_draft` or `fetch_globus_version_draft` state, which will then cause the `WorkObserver` to start the job.
