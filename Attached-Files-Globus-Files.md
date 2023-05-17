@@ -1,0 +1,26 @@
+Finding the path on disk to an attached file for work:
+
+```
+w=Work.find(6598)
+wv=w.head
+attached_file = wv.attached_files[0] # the first attached file for this work version
+ActiveStorage::Blob.service.path_for(attached_file.file.key)
+ => "/data/h2-files/65/98/6598/1/starter_dataset.zip"
+```
+
+Finding a file in Globus for a work:
+
+Start in H2 to collect some metadata about the work (sunet of depositor and version):
+```
+w=Work.find(6598)
+w.depositor.sunetid
+ => "elysiaqs"
+w.head.version
+ => 1
+```
+
+Go to sdr-api, which has the mount, and then search by sunet, workid and version:
+
+```
+ls -al /globus/sdr_ingest/prod/uploads/elysiaqs/work6598/version1
+```
