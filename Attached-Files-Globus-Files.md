@@ -25,6 +25,8 @@ Go to sdr-api (sdr-api-prod), which has the mount, and then search by sunet, wor
 ls -al /globus/sdr_ingest/prod/uploads/elysiaqs/work6598/version1
 ```
 
+Note that for Globus uploaded files, the file itself will *not* be on disk in the usual /data/h2-files mount.  Instead, the cocina structure that is passed to sdr-api will indicate this is a globus file, and sdr-api will actually fetch from globus.
+
 ## Destroying attached file (including on disk)
 
 Careful, this deletes files on disk as well as the attached model objects.
