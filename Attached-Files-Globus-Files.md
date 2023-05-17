@@ -24,3 +24,12 @@ Go to sdr-api (sdr-api-prod), which has the mount, and then search by sunet, wor
 ```
 ls -al /globus/sdr_ingest/prod/uploads/elysiaqs/work6598/version1
 ```
+
+## Destroying attached file (including on disk)
+
+Careful, this deletes files on disk as well as the attached model objects.
+```
+w=Work.find(6598)
+wv=w.head
+wv.attached_files.destroy_all
+```
