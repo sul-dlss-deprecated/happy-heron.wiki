@@ -1,4 +1,4 @@
-Finding the path on disk to an attached file for work:
+## Finding the path on disk to an attached file for work:
 
 ```
 w=Work.find(6598)
@@ -8,7 +8,7 @@ ActiveStorage::Blob.service.path_for(attached_file.file.key)
  => "/data/h2-files/65/98/6598/1/starter_dataset.zip"
 ```
 
-Finding a file in Globus for a work:
+## Finding a file in Globus for a work:
 
 Start in H2 to collect some metadata about the work (sunet of depositor and version):
 ```
