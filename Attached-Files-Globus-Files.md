@@ -10,7 +10,7 @@ ActiveStorage::Blob.service.path_for(attached_file.file.key)
 
 ## Finding a file in Globus for a work:
 
-Start in H2 to collect some metadata about the work (sunet of depositor and version):
+Start in H2 (sul-h2-prod) to collect some metadata about the work (sunet of depositor and version):
 ```
 w=Work.find(6598)
 w.depositor.sunetid
@@ -19,7 +19,7 @@ w.head.version
  => 1
 ```
 
-Go to sdr-api, which has the mount, and then search by sunet, workid and version:
+Go to sdr-api (sdr-api-prod), which has the mount, and then search by sunet, workid and version:
 
 ```
 ls -al /globus/sdr_ingest/prod/uploads/elysiaqs/work6598/version1
