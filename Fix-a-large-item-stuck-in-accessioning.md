@@ -10,7 +10,7 @@ To cleanup, you should:
 RAILS_ENV=production bundle exec rake cleanup:stop_accessioning['druid:ab123bc4567'] # put druid here
 ```
 
-2. Once the task completes, you should look at the digital stacks (or ask SDR Ops manager to do this) for any files that may have already been shelved by the incomplete accessioning process.  This can be deleted.
+2. Once the task completes, you should look at the digital stacks (or ask SDR Ops manager to do this) for any files that may have already been shelved by the incomplete accessioning process.  These files can be deleted.
 
 3. Return to H2 and reset the object back to first_draft.  You should also remove all attached files and any druid/DOI that was stored in the database.  This will allow the H2 object to be re-deposited again into a brand new SDR object:
 
