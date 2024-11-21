@@ -1,6 +1,6 @@
 If a user submits a ZIP file with many large files (e.g. >25k) and then submits it, this may become bogged down in the deposit or the accessioning step.  
 
-Assuming this is the first version of the deposit and assuming the job gets stuck during accessioning, it will likely happen in the `accessionWF:publish` step.  If so, you may need to abort to deposit completely and ask the user to start over, but this time by using a single ZIP file in the object which will not be expanded (i.e. browser upload option, with the single ZIP as the file).
+Assuming this is the first version of the deposit and assuming the job gets stuck during accessioning, it will likely happen in the `accessionWF:publish` step.  If so, you may need to abort the deposit completely and ask the user to start over, but this time by using a single ZIP file in the object which will not be expanded (i.e. browser upload option, with the single ZIP as the file).
 
 To cleanup, you should:
 
