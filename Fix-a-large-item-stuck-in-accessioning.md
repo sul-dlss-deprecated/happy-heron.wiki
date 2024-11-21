@@ -1,5 +1,17 @@
 If a user submits a ZIP file with many large files (e.g. >25k) and then submits it, this may become bogged down in the deposit or the accessioning step.  
 
+The `DepositJob` in H2 may take a while to complete and bog down the H2 server in the process, potentially triggering nagios alerts.
+
+You will know if the `DepositJob` in H2 eventually succeeded if the work has a druid in the H2 database even though it still says "depositing" for the state.  If so, the problem is in accessioning.
+
+```
+w=Work.find(work_id) # add the specific work_id from H2
+w.druid
+ => "druid:ab123cd5678"
+w.state
+ => "depositing"
+
+```
 Assuming this is the first version of the deposit and assuming the job gets stuck during accessioning, it will likely happen in the `accessionWF:publish` step.  If so, you may need to abort the deposit completely and ask the user to start over, but this time by using a single ZIP file in the object which will not be expanded (i.e. browser upload option, with the single ZIP as the file).
 
 To cleanup, you should:
@@ -34,5 +46,7 @@ wv.save
 
 5. Check to see the publish job for that druid is still running: https://robot-console-prod.stanford.edu/busy    It should die eventually not be retried.
 
-
 Note that even though you may see a DOI in the H2 database, if it's the first version and it got stuck in accessionWF in the publish step, it will not have actually minted a real DOI yet.
+
+
+
