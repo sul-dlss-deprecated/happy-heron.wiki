@@ -8,7 +8,8 @@ You will know if the `DepositJob` in H2 eventually succeeded if the work has a d
 w=Work.find(work_id) # add the specific work_id from H2
 w.druid
  => "druid:ab123cd5678"
-w.state
+wv=w.head
+wv.state
  => "depositing"
 
 ```
