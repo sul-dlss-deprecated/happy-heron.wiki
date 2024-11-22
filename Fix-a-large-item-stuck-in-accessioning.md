@@ -11,8 +11,10 @@ w.druid
 wv=w.head
 wv.state
  => "depositing"
-
 ```
+
+### If Deposit Made it to SDR
+
 Assuming this is the first version of the deposit and assuming the job gets stuck during accessioning, it will likely happen in the `accessionWF:publish` step.  If so, you may need to abort the deposit completely and ask the user to start over, but this time by using a single ZIP file in the object which will not be expanded (i.e. browser upload option, with the single ZIP as the file).
 
 To cleanup, you should:
@@ -49,5 +51,6 @@ wv.save
 
 Note that even though you may see a DOI in the H2 database, if it's the first version and it got stuck in accessionWF in the publish step, it will not have actually minted a real DOI yet.
 
+### If Deposit Did Not Make it to SDR
 
-
+This is easier, and you should be able to get away with only steps 3 onward.  You will know this if the work has no druid listed in the H2 database yet.  You will still want to kill the `DepositJob` that may be still be running in H2 though: https://sdr.stanford.edu/queues/busy
