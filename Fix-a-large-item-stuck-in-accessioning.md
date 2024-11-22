@@ -2,7 +2,7 @@ If a user submits a ZIP file with many large files (e.g. >25k) and then submits 
 
 The `DepositJob` in H2 may take a while to complete and bog down the H2 server in the process, potentially triggering nagios alerts.
 
-You will know if the `DepositJob` in H2 eventually succeeded if the work has a druid in the H2 database even though it still says "depositing" for the state.  If so, the problem is in accessioning.
+You will know if the `DepositJob` in H2 eventually succeeded if the work has a druid in the H2 database even though it still says "depositing" for the state.  If so, the problem is likely in accessioning.  You can find the object in Argo and see if the object looks stuck.  You can also check Sidekiq to see if the related accessioning jobs are bogged down: https://robot-console-prod.stanford.edu/busy and https://dor-services-app-prod-a.stanford.edu/queues/busy
 
 ```
 w=Work.find(work_id) # add the specific work_id from H2
