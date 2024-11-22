@@ -45,9 +45,11 @@ wv.upload_type = nil # reset upload type
 wv.save
 ```
 
-4. Let SDR Product Owner know so they can inform user to try again using single zip file browser upload.
+4. Change the source ID for the original druid (from step 1) so that it doesn't clash when the user tries to deposit the same work to a new object.
 
-5. Check to see the publish job for that druid is still running: https://robot-console-prod.stanford.edu/busy    It should die eventually not be retried.
+5. Let the SDR Product Owner know so they can inform user to try again using single zip file browser upload.
+
+6. Check to see the publish job for that druid is still running: https://robot-console-prod.stanford.edu/busy    It should die eventually not be retried.
 
 Note that even though you may see a DOI in the H2 database, if it's the first version and it got stuck in accessionWF in the publish step, it will not have actually minted a real DOI yet.
 
