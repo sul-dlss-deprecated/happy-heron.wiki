@@ -53,4 +53,4 @@ Note that even though you may see a DOI in the H2 database, if it's the first ve
 
 ### If Deposit Did Not Make it to SDR
 
-This is easier, and you should be able to get away with only steps 3 onward.  You will know this if the work has no druid listed in the H2 database yet.  You will still want to kill the `DepositJob` that may be still be running in H2 though: https://sdr.stanford.edu/queues/busy
+This is easier, and you should be able to get away with only steps 3 onward.  You will know this if the work has no druid listed in the H2 database yet.  You will still want to kill the `DepositJob` that may be still be running in H2 though, else it may get a druid and start accessioning when you don't want this to happen: https://sdr.stanford.edu/queues/busy
